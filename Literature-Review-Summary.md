@@ -1,3 +1,6 @@
+← [Home](Home)
+
+
 # Literature Review Summary
 
 Personalized meal recommendation systems have gained significant attention in recent years due to increasing interest in healthy lifestyles and nutrition-aware applications. Existing studies generally approach the problem using recommender system techniques such as content-based filtering, collaborative filtering, or hybrid methods.
