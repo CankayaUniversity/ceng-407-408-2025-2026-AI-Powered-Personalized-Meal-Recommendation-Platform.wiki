@@ -50,9 +50,19 @@ during the **CENG 408** phase.
 
 ### Advisor
 
-| Name | Affiliation |
-|------|-------------|
-| Dr. Abdul Kadir Görür | Computer Engineering, Çankaya University |
+**Dr. Öğr. Üyesi Abdül Kadir GÖRÜR**  
+Head of Department, Computer Engineering  
+Çankaya University  
+
+- **Email:** agorur@cankaya.edu.tr  
+- **Web:** http://academic.cankaya.edu.tr/~agorur  
+
+**Education:**  
+Ph.D., Eastern Mediterranean University (2004)  
+
+**Research Interests:**  
+Information Retrieval, Text Classification, Search Engines
+
 
 ### Students
 
