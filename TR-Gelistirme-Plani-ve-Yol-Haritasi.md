@@ -1,4 +1,4 @@
-← [TR Anasayfa](TR-Home)
+← [Anasayfa](TR-Home)
 
 # Geliştirme Planı ve Yol Haritası
 
