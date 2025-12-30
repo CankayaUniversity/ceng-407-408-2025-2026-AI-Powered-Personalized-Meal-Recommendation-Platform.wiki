@@ -8,7 +8,7 @@
 1. [Project Scope & Objectives](Project-Scope-&-Objectives)
 2. [Literature Review Summary](Literature-Review-Summary)  
 3. [System Architecture & Design](System-Architecture-&-Design)  
-4. [Dataset & Methodology (Planned)](Dataset-&-Methodology)  
+4. [Dataset & Methodology (Planned)](Dataset-&-Methodology-(Planned))
 5. [Sustainable Development Goals (SDGs)](Sustainable-Development-Goals-(SDGs))  
 6. [Development Plan & Roadmap](Development-Plan-&-Roadmap)
 
