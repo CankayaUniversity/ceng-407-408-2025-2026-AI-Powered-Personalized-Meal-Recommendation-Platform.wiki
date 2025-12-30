@@ -1,3 +1,6 @@
+← [Home](Home)
+
+
 # System Architecture & Design
 
 ## Overview
@@ -37,3 +40,5 @@ The AI module is the core of the system. It is responsible for:
 - Version Control: Git & GitHub
 
 This architecture was reflected in the initial repository structure, where backend and frontend modules were created according to the planned design.
+
+← [Home](Home)
