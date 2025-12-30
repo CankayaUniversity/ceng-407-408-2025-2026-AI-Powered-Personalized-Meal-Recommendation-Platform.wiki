@@ -1,6 +1,8 @@
+🌐 **Language:** English | [Türkçe](./TR-Home)
+
 # AI-Powered Personalized Meal Recommendation Platform
 
-> This Wiki serves as the **single reference point** for the CENG 407 project documentation.
+> This Wiki serves as the **single reference point** for the CENG 407 project documentation.  
 > All project sections should be accessed through the contents listed below.
 
 ## Wiki Contents
@@ -43,7 +45,6 @@ This Wiki corresponds to the **CENG 407** phase of the project.
 Implementation details, experimental results, and system evaluation will be expanded
 during the **CENG 408** phase.
 
-
 ---
 
 ## Project Team
@@ -62,7 +63,6 @@ Ph.D., Eastern Mediterranean University (2004)
 
 **Research Interests:**  
 Information Retrieval, Text Classification, Search Engines
-
 
 ### Students
 
