@@ -1,24 +1,44 @@
 # AI-Powered Personalized Meal Recommendation Platform
 
-## Project Overview
-This project aims to design and develop an AI-powered personalized meal recommendation platform that provides users with customized meal suggestions based on their preferences, dietary needs, and nutritional goals. Unlike generic meal planning applications, the system focuses on personalization through data-driven and machine learning-based approaches.
-
-The project is developed as part of the CENG 407 / 408 Graduation Project course and follows a Data Science / AI / ML-oriented development methodology.
-
-## Objectives
-- To analyze existing meal recommendation approaches and identify their limitations
-- To design a scalable and modular system architecture
-- To propose an AI-based recommendation methodology
-- To prepare the foundation for an intelligent and personalized nutrition support system
-
-## Repository
-Main repository:  
-👉 (https://github.com/CankayaUniversity/ceng-407-408-2025-2026-AI-Powered-Personalized-Meal-Recommendation-Platform/tree/main)
+> This Wiki serves as the **single reference point** for the CENG 407 project documentation.
+> All project sections should be accessed through the contents listed below.
 
 ## Wiki Contents
-- Project Scope & Objectives  
-- Literature Review Summary  
-- System Architecture & Design  
-- Dataset & Methodology (Planned)  
-- Sustainable Development Goals (SDGs)  
-- Development Plan & Roadmap
+
+1. [Project Scope & Objectives](Project-Scope-&-Objectives)
+2. [Literature Review Summary](Literature-Review-Summary)  
+3. [System Architecture & Design](System-Architecture-&-Design)  
+4. [Dataset & Methodology (Planned)](Dataset-&-Methodology)  
+5. [Sustainable Development Goals (SDGs)](Sustainable-Development-Goals-(SDGs))  
+6. [Development Plan & Roadmap](Development-Plan-&-Roadmap)
+
+---
+
+## Project Overview
+
+This project focuses on the design and development of an AI-powered personalized meal
+recommendation platform that generates customized meal suggestions based on user
+preferences, dietary requirements, and nutritional goals. Unlike traditional meal planning
+applications, the proposed system emphasizes personalization through data-driven and
+machine learning-based techniques.
+
+The project is conducted within the scope of the CENG 407 / 408 Graduation Project course
+and follows a Data Science / AI / ML-oriented development approach.
+
+## Objectives
+
+- To analyze existing meal recommendation approaches and identify their limitations  
+- To design a scalable and modular system architecture  
+- To propose an AI-based recommendation methodology  
+- To prepare the foundation for an intelligent and personalized nutrition support system  
+
+## Repository
+
+- Main GitHub Repository:  
+  [AI-Powered Personalized Meal Recommendation Platform](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-AI-Powered-Personalized-Meal-Recommendation-Platform)
+
+## Documentation Version
+
+This Wiki corresponds to the **CENG 407** phase of the project.  
+Implementation details, experimental results, and system evaluation will be expanded
+during the **CENG 408** phase.
