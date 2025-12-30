@@ -1,3 +1,6 @@
+← [Home](Home)
+
+
 # Project Scope & Objectives
 
 ## Problem Definition
@@ -23,3 +26,5 @@ The system aims to improve personalization by considering user-specific data rat
 - Medical diagnosis or treatment recommendations
 - Real-time integration with wearable health devices
 - Commercial deployment and large-scale user testing
+
+← [Home](Home)
