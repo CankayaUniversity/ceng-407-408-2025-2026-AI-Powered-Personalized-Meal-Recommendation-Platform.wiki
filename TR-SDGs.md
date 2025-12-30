@@ -1,4 +1,4 @@
-← [Anasayfa](TR-Anasayfa)
+← [Anasayfa](TR-Home)
 
 # Sürdürülebilir Kalkınma Amaçları (SDGs)
 
