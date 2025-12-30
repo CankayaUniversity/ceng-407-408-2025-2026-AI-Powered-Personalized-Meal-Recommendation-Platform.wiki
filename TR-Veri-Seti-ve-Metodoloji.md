@@ -36,3 +36,5 @@ kullanılması planlanmaktadır.
 CENG 407 aşamasında bu bölüm, planlanan yöntemleri temsil etmektedir.
 Uygulanan nihai yaklaşım ve deneysel sonuçlar CENG 408 kapsamında
 sunulacaktır.
+
+← [Ana Sayfa](./TR-Home)
