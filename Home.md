@@ -42,3 +42,22 @@ and follows a Data Science / AI / ML-oriented development approach.
 This Wiki corresponds to the **CENG 407** phase of the project.  
 Implementation details, experimental results, and system evaluation will be expanded
 during the **CENG 408** phase.
+
+
+---
+
+## Project Team
+
+### Advisor
+
+| Name | Affiliation |
+|------|-------------|
+| Dr. Abdul Kadir Görür | Computer Engineering, Çankaya University |
+
+### Students
+
+| Student Number | Team Member Name | GitHub Profile |
+|----------------|------------------|----------------|
+| 201911407 | Berk MEMİŞ | [github.com/BerkMemis](https://github.com/BerkMemis) |
+| 202111416 | Burak METİN | [github.com/burakmtn](https://github.com/burakmtn) |
+| 202211056 | Yiğit Efe SALGIN | [github.com/Yefes2](https://github.com/Yefes2) |
