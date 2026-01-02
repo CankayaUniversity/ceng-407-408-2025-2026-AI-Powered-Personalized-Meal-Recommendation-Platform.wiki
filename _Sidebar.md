@@ -18,4 +18,4 @@
 
 ## Türkçe
 
-- [TR Anasayfa](TR-Anasayfa)
+- [TR Anasayfa](TR-Home)
