@@ -10,3 +10,12 @@ Content-based approaches focus on matching user preferences with nutritional att
 Despite these advancements, many existing solutions suffer from limited personalization, cold-start problems, or insufficient consideration of individual dietary goals. Additionally, some systems rely heavily on static rule-based mechanisms rather than adaptive learning models.
 
 Based on the reviewed literature, this project aims to address these limitations by proposing a personalized, AI-driven meal recommendation approach that emphasizes modular design, extensibility, and user-specific data modeling.
+
+---
+
+### Full Literature Review Document
+
+A detailed literature review document was prepared as part of the CENG 407 phase.
+
+📄 [Download Full Literature Review (PDF)](https://github.com/user-attachments/files/24411240/literature_review.pdf)
+
