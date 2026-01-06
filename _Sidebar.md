@@ -13,6 +13,8 @@
 ## Documentation
 
 - 📄 [CENG 407 Project Report](CENG-407-Project-Report)
+- 📄 [CENG 407 Project Presentation](CENG-407-Project-Presentation)
+
 
 ---
 
