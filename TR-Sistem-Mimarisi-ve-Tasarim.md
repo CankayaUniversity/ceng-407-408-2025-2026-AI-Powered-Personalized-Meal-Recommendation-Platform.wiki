@@ -8,6 +8,11 @@ ayrıldığı modüler bir mimari kullanılarak tasarlanmıştır. Bu yapı,
 sistemin bakımını kolaylaştırmakta, ölçeklenebilirliğini artırmakta ve
 ileride yapılabilecek geliştirmeler için esneklik sağlamaktadır.
 
+##
+![system_architecture](https://github.com/user-attachments/assets/dede4f9d-d6d8-4b2f-8b3c-17f33fbdb64c)
+##
+
+
 ## Yüksek Seviyeli Mimari
 Platform aşağıdaki ana bileşenlerden oluşmaktadır:
 
