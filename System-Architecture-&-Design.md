@@ -1,10 +1,14 @@
 ← [Home](Home)
 
-
 # System Architecture & Design
+
 
 ## Overview
 The system is designed using a modular architecture that separates frontend, backend, and AI-related components. This separation improves maintainability, scalability, and future extensibility.
+
+##
+![system_architecture](https://github.com/user-attachments/assets/dede4f9d-d6d8-4b2f-8b3c-17f33fbdb64c)
+##
 
 ## High-Level Architecture
 The platform consists of the following main components:
