@@ -49,4 +49,3 @@
 - [TR Veritabanı ve Ortam Kurulumu](TR-Veritabanı-ve-Ortam-Kurulumu)
 - [TR Frontend ve Arayüz Entegrasyonu](TR-Frontend-ve-Arayuz-Entegrasyonu)
 - [TR Canlı Demo ve Dağıtım Kurulumu](TR-Canlı-Demo-ve-Dagitim-Kurulumu)
-- 🎬 [TR Proje Demo Videosu](TR-Proje-Demo-Videosu)
