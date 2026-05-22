@@ -48,7 +48,7 @@ docker compose ps
 
 Once the cluster boots successfully, the internal infrastructure services expose the following public network boundaries:
 
-* **Frontend UI Gateway:** Available at [[http://localhost:3030]
+* **Frontend UI Gateway:** Available at [[http://localhost:3030]]
 * **Backend REST API:** Exposed at [[http://localhost:8081]]
 * **Keycloak Identity Server:** Listening at [[http://localhost:8080]]
 * **PostgreSQL Database Instance:** Bound to localhost:5432
