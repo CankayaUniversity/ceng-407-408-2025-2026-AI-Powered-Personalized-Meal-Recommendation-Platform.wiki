@@ -1,24 +1,24 @@
 
 # Frontend & UI Integration
 
-The frontend architecture of Me-Al is engineered as an enterprise-grade, highly scalable, and loosely coupled single-page application (SPA). Built using **React 18, TypeScript, and Vite**, the platform incorporates strict type safety, modular design patterns, and dependency injection (DI) to isolate structural infrastructure layers from the functional feature modules.
+The frontend architecture of the proejct is engineered as an enterprise-grade, highly scalable, and loosely coupled single-page application (SPA). Built using **React 18, TypeScript, and Vite**, the platform incorporates strict type safety, modular design patterns, and a dependency injection (DI) structure that isolates core infrastructure layers from the functional business modules (features).
 
 ## 🎨 Design Philosophy & Layout Strategy
 
-The user interface balances structural utility with modern aesthetic refinement. Utilizing **Tailwind CSS and Lucide React**, the system provides a clean, highly scannable dashboard layout designed around accessibility and dense telemetry tracking.
+The user interface balances structural utility with modern and minimalist aesthetic refinement. Utilizing **Tailwind CSS and Lucide React**, the system provides a clean, highly scannable dashboard layout designed around accessibility, dense data presentation, and telemetry tracking.
 
-* **MainLayout Blueprint:** A centralized layout template featuring a fully collapsible navigation sidebar, context-aware routing indicators, and dynamic notification badges.
-* **Localization Engine (i18n):** Native multi-language support (English and Turkish) managed through i18next, with runtime locale triggers seamlessly integrated into the shared sidebar components.
+* **MainLayout Blueprint:** A centralized template featuring a fully collapsible navigation sidebar, context-aware dynamic routing indicators, and contextual notification badges.
+* **Localization Engine (i18n):** Native multi-language support (English and Turkish) managed through i18next, with runtime locale switchers seamlessly integrated into the shared sidebar components.
 
 ## 📁 Project Structure
 
-To enforce separation of concerns, the directory scheme avoids direct coupling between layout views and side-effects. Code artifacts are systematically partitioned into specialized architectural domains within the src/ root:
+To enforce absolute separation of concerns, the directory scheme avoids direct coupling between layout views and side-effects. Code artifacts are systematically partitioned into specialized architectural domains within the src/ root:
 
 ```text
 src/
 ├── assets/                 # Static assets, branding graphics, and global styles
 ├── components/             # Generic, low-level atomic UI elements (e.g., PrivateRoute)
-├── features/               # Self-contained functional business domains
+├── features/               # Self-contained functional business domains (Modules)
 │   ├── about/              # Informational project overviews (AboutPage.tsx)
 │   ├── admin/              # User/role management matrices (AdminPanel.tsx)
 │   ├── consumption/        # Tracked nutritional history dashboards
@@ -42,11 +42,11 @@ src/
 
 ## 🔐 Dependency Injection & Authentication Integration
 
-Platform security and service tracking are bound to an explicit **Dependency Injection (DI)** architecture driven by a centralized ServiceRegistry. The identity layer utilizes OpenID Connect (OIDC) protocols managed through the official keycloak-js adapter wrapped inside an abstract service layer.
+Platform services and infrastructure management are bound to an explicit **Dependency Injection (DI)** architecture driven by a centralized ServiceRegistry. The identity layer utilizes OpenID Connect (OIDC) protocols managed through the official keycloak-js adapter wrapped inside an abstract service layer.
 
-### 1. Cryptographic Authentication Strategy (AuthService.ts)
+### 1. Authentication Service Contract (AuthService.ts)
 
-The kimlik doğrulama layers are decoupled from concrete libraries via a clean interface contract, allowing seamless fallback strategies (e.g., swapping to a guest profile if Keycloak configurations are disabled):
+The authentication processes are completely decoupled from concrete libraries via an interface contract. This allows seamless fallback strategies—such as swapping to a guest profile (GuestAuthService) if Keycloak configurations are disabled—without disrupting the system:
 
 ```typescript
 // src/infrastructure/services/auth/AuthService.ts
@@ -82,7 +82,7 @@ export interface AuthService {
 
 ### 2. Enterprise Keycloak Logic (KeycloakAuthService.ts)
 
-The platform initiates background validation checks, hooks into token expiration triggers, and handles best-effort local storage/cookie invalidation during termination routines:
+The platform monitors token expiration times in the background, automatically refreshes expiring tokens using ensureToken, and handles a best-effort local storage and cookie cleanup during the secure logout process:
 
 ```typescript
 // src/infrastructure/services/auth/KeycloakAuthService.ts
@@ -100,16 +100,47 @@ import {AuthUser} from "../../auth/AuthContext";
         return this.keycloak.token || null;
     }
 
+    /**
+     * Cookie/storage cleanup during logout flow
+     *
+     * Current behavior (minimal and secure):
+     * - Only auth-related keys are targeted: localStorage('auth','user'), sessionStorage (full wipe).
+     * - Best-effort deletion is performed on the cookie side (JSESSIONID, KC_RESTART, etc.).
+     * - Final completion is server-side session/token invalidation via Keycloak `logout()`.
+     */
     async logout(redirectUri?: string): Promise<void> {
         this.authenticated = false;
+
+        // Minimal and secure: Clear application-scope storage and basic cookies
         try {
+            // Local/Session storage cleanup (only for the current origin)
             globalThis.sessionStorage?.clear();
+            // If you want to preserve application data, you can selectively remove specific keys here
             globalThis.localStorage?.removeItem('auth');
             globalThis.localStorage?.removeItem('user');
         } catch (e) {
             this.logger.warn?.('Storage clear failed (non-blocking)', e as Error);
         }
-        // ... Best-effort cookie teardown and runtime redirect to identity server ...
+
+        try {
+            // Simple cookie cleanup: best-effort for path and domain variations
+            const cookieStr = globalThis.document?.cookie ?? '';
+            const cookies = cookieStr ? cookieStr.split(';') : [];
+            for (const raw of cookies) {
+                const name = raw.split('=')[0]?.trim();
+                if (!name) continue;
+                // Target common cookies associated with the application (general cleanup)
+                const candidates = ['JSESSIONID', 'KC_RESTART', name];
+                for (const c of candidates) {
+                    if (globalThis.document) { globalThis.document.cookie = `${c}=; Max-Age=0; path=/;`; }
+                    // Domain variation (current host)
+                    if (globalThis.document) { globalThis.document.cookie = `${c}=; Max-Age=0; path=/; domain=${globalThis.location?.hostname}`; }
+                }
+            }
+        } catch (e) {
+            this.logger.warn?.('Cookie clear failed (non-blocking)', e as Error);
+        }
+
         await this.keycloak.logout({
             redirectUri: redirectUri || globalThis.location?.origin
         });
@@ -120,15 +151,15 @@ import {AuthUser} from "../../auth/AuthContext";
 
 ## 🔄 Network Routing & Automated Interceptors
 
-All application-wide HTTP requests are centralized through an asynchronous Axios interceptor layer instantiated at the bootstrap lifecycle stage.
+All application-wide HTTP requests are centralized through an asynchronous Axios interceptor layer instantiated during the application bootstrap lifecycle stage.
 
 ```text
-┌──────────────────────────────┐       Asynchronous JWT       ┌──────────────────────────────┐
-│       React App Entry        ├─────────────────────────────>│       meal-backend API       │
-│         (App.tsx)            │      Appends Bearer Header   │        (Base: /api)          │
+┌──────────────────────────────┐         Asynchronous JWT         ┌──────────────────────────────┐
+│      Application Entry       ├─────────────────────────────>│       meal-backend API       │
+│         (App.tsx)            │      Bearer Header Injection │         (Base: /api)          │
 └──────────────┬───────────────┘                              └──────────────────────────────┘
                │
-               │ useApi() Resolution via DI Hook
+               │ useApi() Hook Resolution via DI
                ▼
 ┌──────────────────────────────┐
 │       Feature Modules        │
@@ -139,7 +170,7 @@ All application-wide HTTP requests are centralized through an asynchronous Axios
 
 ### 1. Application Entry Pipeline (App.tsx)
 
-The initialization tree maps dependencies, configures runtime switches based on keycloak-config.json, and hooks up token injection logic directly into the HTTP instance:
+The initialization tree maps components, configures runtime service switches based on keycloak-config.json, and hooks the token injection logic directly into the HTTP client instance:
 
 ```typescript
 // src/App.tsx
@@ -184,7 +215,7 @@ httpClient.interceptors.request.use(async (config) => {
 
 ### 2. Dependency Injected HTTP Client Consumer (api.ts)
 
-Feature modules never declare arbitrary network singletons. Instead, they fetch the managed, interceptor-wrapped instance safely down the React tree using specialized hooks:
+Feature modules never declare arbitrary network singletons. Instead, components within the React tree safely fetch the managed, interceptor-wrapped client instance using specialized hooks:
 
 ```typescript
 // src/services/api.ts
@@ -198,17 +229,17 @@ export const useApi = () => {
   return useService(HttpClientKey);
 };
 
-// Legacy bridge for incremental migration compatibility
+// Temporary bridge for existing code that imports 'api' directly
 import axios from 'axios';
 const api = axios.create({ baseURL: '/api' });
 export default api;
 
 ```
 
-## 🛠️ Feature Modules Highlights
+## 🛠️ Modularity & Feature Highlights
 
-* **AI Recommendation Platform (RecommendationPage.tsx):** Provides a robust dashboard allowing configuration of AI models and providers, custom craving parameter entry, and access to persistent tracking tables.
-* **Smart Stock Control (InventoryPage.tsx):** Monitors active pantry components, showing tracking metrics and shelf-life warning signals.
-* **Role Guarded Admin Panel (AdminPanel.tsx):** Protected view layer that blocks unauthorized users by validating Keycloak access structures (roles: ['ADMIN']).
+* **AI Recommendation Engine (RecommendationPage.tsx):** Provides a comprehensive dashboard allowing configuration of AI models and providers, fluid craving parameter entry, and access to persistent tracking histories.
+* **Smart Stock Control (InventoryPage.tsx):** Monitors active pantry elements, displaying shelf-life tracking metrics and countdown visual triggers.
+* **Role-Guarded Admin Panel (AdminPanel.tsx):** Protected view layer that blocks unauthorized actions by validating Keycloak access structures (roles: ['ADMIN']).
 
 ---
