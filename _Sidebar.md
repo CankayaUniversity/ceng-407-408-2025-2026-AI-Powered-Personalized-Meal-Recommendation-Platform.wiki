@@ -16,7 +16,7 @@
 - [Modular Backend & Service Layer](Modular-Backend-&-Service-Layer)
 - [Database & Environment Setup](Database-&-Environment-Setup)
 - [Frontend & UI Integration](Frontend-&-UI-Integration)
-- [Final Deployment & Demo Setup](Final-Deployment-&-Demo-Setup)
+- [Final Deployment Setup](Final-Deployment-Setup)
 
 ---
 
