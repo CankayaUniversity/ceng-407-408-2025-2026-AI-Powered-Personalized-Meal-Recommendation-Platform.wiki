@@ -48,4 +48,4 @@
 - [TR Modüler Backend ve Servis Katmanı](TR-Moduler-Backend-ve-Servis-Katmani)
 - [TR Veritabanı ve Ortam Kurulumu](TR-Veritabanı-ve-Ortam-Kurulumu)
 - [TR Frontend ve Arayüz Entegrasyonu](TR-Frontend-ve-Arayuz-Entegrasyonu)
-- [TR Canlı Demo ve Dağıtım Kurulumu](TR-Canlı-Demo-ve-Dagitim-Kurulumu)
+- [TR Final Kurulum Ayarları](TR-Final-Kurulum-Ayarları)
