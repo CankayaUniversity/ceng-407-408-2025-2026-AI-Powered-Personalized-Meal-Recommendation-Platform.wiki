@@ -48,9 +48,9 @@ docker compose ps
 
 Once the cluster boots successfully, the internal infrastructure services expose the following public network boundaries:
 
-* **Frontend UI Gateway:** Available at [[http://localhost:3030](https://www.google.com/search?q=http://localhost:3030)](https://www.google.com/search?q=http://localhost:3030)
-* **Backend REST API:** Exposed at [[http://localhost:8081](https://www.google.com/search?q=http://localhost:8081)](https://www.google.com/search?q=http://localhost:8081)
-* **Keycloak Identity Server:** Listening at [[http://localhost:8080](https://www.google.com/search?q=http://localhost:8080)](https://www.google.com/search?q=http://localhost:8080)
+* **Frontend UI Gateway:** Available at [[http://localhost:3030]
+* **Backend REST API:** Exposed at [[http://localhost:8081]]
+* **Keycloak Identity Server:** Listening at [[http://localhost:8080]]
 * **PostgreSQL Database Instance:** Bound to localhost:5432
 
 > **Default Test Account Matrix:**
@@ -76,7 +76,7 @@ npm run dev
 
 ```
 
-* Under development mode execution paths, the local client gateway is exposed at [[http://localhost:3000](https://www.google.com/search?q=http://localhost:3000)](https://www.google.com/search?q=http://localhost:3000).
+* Under development mode execution paths, the local client gateway is exposed at [[http://localhost:3000]].
 
 ---
 
