@@ -48,9 +48,9 @@ docker compose ps
 
 Konteyner kümesi başarıyla başlatıldığında, dahili altyapı servisleri aşağıdaki genel ağ sınırları üzerinden yayına geçer:
 
-* **Frontend Arayüzü:** [[http://localhost:3030](https://www.google.com/search?q=http://localhost:3030)](https://www.google.com/search?q=http://localhost:3030) adresinde erişilebilir.
-* **Backend REST API:** [[http://localhost:8081](https://www.google.com/search?q=http://localhost:8081)](https://www.google.com/search?q=http://localhost:8081) portundan hizmet verir.
-* **Keycloak Kimlik Sunucusu:** [[http://localhost:8080](https://www.google.com/search?q=http://localhost:8080)](https://www.google.com/search?q=http://localhost:8080) adresinde dinlemededir.
+* **Frontend Arayüzü:** [[http://localhost:3030]] adresinde erişilebilir.
+* **Backend REST API:** [[http://localhost:8081]] portundan hizmet verir.
+* **Keycloak Kimlik Sunucusu:** [[http://localhost:8080]] adresinde dinlemededir.
 * **PostgreSQL Veritabanı:** localhost:5432 portu üzerinden bağlanır.
 
 > **Varsayılan Test Kullanıcı Bilgileri:**
@@ -76,7 +76,7 @@ npm run dev
 
 ```
 
-* Geliştirme modu çalışma hatlarında, yerel istemci arayüzü [[http://localhost:3000](https://www.google.com/search?q=http://localhost:3000)](https://www.google.com/search?q=http://localhost:3000) adresinden yayına başlar.
+* Geliştirme modu çalışma hatlarında, yerel istemci arayüzü [[http://localhost:3000]] adresinden yayına başlar.
 
 ---
 
